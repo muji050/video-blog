@@ -1,0 +1,104 @@
+<%- include('partials/head', { description: video.excerpt }) %>
+<%- include('partials/header') %>
+
+<div class="container layout layout--video">
+  <article class="content video-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/kategori/<%= video.category %>"><%= video.categoryName %></a></nav>
+    <% if (video.source === 'upload') { %>
+    <div class="player" data-player data-slug="<%= video.slug %>">
+      <video controls preload="metadata" playsinline poster="<%= video.thumb %>" src="<%= video.videoFile %>" data-native-video>
+        Browser Anda tidak mendukung pemutar video.
+      </video>
+    </div>
+    <% } else { %>
+    <div class="player" data-player data-slug="<%= video.slug %>" data-youtube-id="<%= video.youtubeId %>" data-title="<%= video.title %>">
+      <button type="button" class="player-facade" aria-label="Putar video: <%= video.title %>">
+        <img src="<%= video.thumb %>" alt="" width="480" height="360">
+        <span class="play play--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="duration"><%= video.duration %></span>
+      </button>
+    </div>
+    <% } %>
+    <header class="video-head">
+      <a class="badge" href="/kategori/<%= video.category %>"><%= video.categoryName %></a>
+      <h1 class="video-title"><%= video.title %></h1>
+      <p class="meta">
+        Oleh <strong><%= video.author %></strong> · <time datetime="<%= video.date %>"><%= formatDate(video.date) %></time> · <%= video.duration %> · <%= formatViews(video.views) %> kali ditonton
+      </p>
+      <div class="share">
+        <span class="muted">Bagikan:</span>
+        <button type="button" class="chip" data-copy-link>Salin tautan</button>
+        <% if (video.source !== 'upload') { %><a class="chip" href="https://www.youtube.com/watch?v=<%= video.youtubeId %>" target="_blank" rel="noopener">Buka di YouTube</a><% } %>
+        <span class="form-note" data-copy-note hidden>Tautan disalin.</span>
+      </div>
+    </header>
+    <div class="video-body">
+      <p class="lead"><%= video.excerpt %></p>
+      <% video.body.forEach(function (p) { %><p><%= p %></p><% }) %>
+      <% if (video.tags && video.tags.length) { %>
+        <ul class="tags"><% video.tags.forEach(function (t) { %><li><a class="chip" href="/cari?q=<%= encodeURIComponent(t) %>">#<%= t %></a></li><% }) %></ul>
+      <% } %>
+    </div>
+
+    <section class="comments" id="komentar" aria-labelledby="komentar-title">
+      <div class="section-head">
+        <h2 class="section-title" id="komentar-title">Komentar <span class="comment-count" data-comment-count><%= comments.length %></span></h2>
+      </div>
+
+      <form class="comment-form" method="post" action="/video/<%= video.slug %>/komentar#komentar" data-comment-form novalidate>
+        <p class="muted comment-note">Tanpa perlu login. Email tidak ditampilkan ke publik.</p>
+        <div class="comment-alert" data-comment-errors role="alert" <%= commentErrors.length ? '' : 'hidden' %>>
+          <% commentErrors.forEach(function (e) { %><div><%= e %></div><% }) %>
+        </div>
+        <p class="comment-success" data-comment-success role="status" <%= commentSent ? '' : 'hidden' %>>Terima kasih, komentar Anda sudah tampil.</p>
+        <div class="comment-fields">
+          <label class="cfield">
+            <span>Nama</span>
+            <input type="text" name="name" value="<%= commentForm.name || '' %>" required minlength="2" maxlength="60" autocomplete="name">
+          </label>
+          <label class="cfield">
+            <span>Email</span>
+            <input type="email" name="email" value="<%= commentForm.email || '' %>" required maxlength="120" autocomplete="email">
+          </label>
+        </div>
+        <label class="cfield">
+          <span>Komentar</span>
+          <textarea name="body" rows="4" required minlength="3" maxlength="2000" placeholder="Bagaimana menurut Anda video ini?"><%= commentForm.body || '' %></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="comment-actions">
+          <span class="muted small" data-comment-chars>0 / 2.000</span>
+          <button type="submit" class="btn" data-comment-submit>Kirim komentar</button>
+        </div>
+      </form>
+
+      <ol class="comment-list" data-comment-list>
+        <% comments.forEach(function (c) { %>
+          <li class="comment" id="komentar-<%= c.id %>">
+            <span class="avatar" aria-hidden="true"><%= c.name.trim().charAt(0).toUpperCase() %></span>
+            <div class="comment-main">
+              <div class="comment-head"><strong><%= c.name %></strong> <time class="muted" datetime="<%= c.createdAt %>"><%= c.when %></time></div>
+              <p class="comment-body"><%= c.body %></p>
+            </div>
+          </li>
+        <% }) %>
+      </ol>
+      <p class="muted comment-empty" data-comment-empty <%= comments.length ? 'hidden' : '' %>>Belum ada komentar. Jadilah yang pertama!</p>
+    </section>
+
+    <nav class="prev-next" aria-label="Video lain">
+      <% if (prev) { %><a class="pn pn-prev" href="<%= prev.url %>"><span class="muted">&larr; Sebelumnya</span><span><%= prev.title %></span></a><% } else { %><span></span><% } %>
+      <% if (next) { %><a class="pn pn-next" href="<%= next.url %>"><span class="muted">Berikutnya &rarr;</span><span><%= next.title %></span></a><% } %>
+    </nav>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">Video Terkait</h2></div>
+      <div class="grid grid-2">
+        <% related.forEach(function (v) { %><%- include('partials/card', { v: v }) %><% }) %>
+      </div>
+    </section>
+  </article>
+  <%- include('partials/sidebar') %>
+</div>
+
+<%- include('partials/footer') %>

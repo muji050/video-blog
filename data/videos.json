@@ -1,0 +1,310 @@
+{
+  "site": {
+    "name": "Layar Kita",
+    "tagline": "Majalah video pendek: animasi, petualangan, dan cerita di balik layar",
+    "description": "Layar Kita adalah blog video berbahasa Indonesia yang mengkurasi film pendek dan video pilihan, lengkap dengan ulasan singkat."
+  },
+  "categories": [
+    {
+      "slug": "petualangan",
+      "name": "Petualangan",
+      "description": "Perjalanan, pencarian, dan kisah yang membawa kita jauh dari rumah."
+    },
+    {
+      "slug": "fiksi-ilmiah",
+      "name": "Fiksi Ilmiah",
+      "description": "Robot, dunia masa depan, dan pertanyaan besar tentang manusia."
+    },
+    {
+      "slug": "komedi",
+      "name": "Komedi",
+      "description": "Tawa ringan untuk menemani istirahat siang."
+    },
+    {
+      "slug": "aksi",
+      "name": "Aksi",
+      "description": "Kejar-kejaran, pertarungan, dan adrenalin dalam hitungan menit."
+    },
+    {
+      "slug": "horor",
+      "name": "Horor",
+      "description": "Ini video mengenai cerita horor dan serem"
+    }
+  ],
+  "videos": [
+    {
+      "slug": "sintel",
+      "youtubeId": "eRsGyueVLvQ",
+      "title": "Sintel: Pencarian Seekor Naga Kecil",
+      "category": "petualangan",
+      "duration": "14:48",
+      "date": "2026-11-28",
+      "views": 18420,
+      "author": "Blender Foundation",
+      "featured": true,
+      "excerpt": "Seorang gadis menempuh salju, gurun, dan kota asing demi menemukan naga kecil yang pernah ia rawat.",
+      "body": [
+        "Sintel adalah film pendek terbuka (open movie) dari Blender Foundation. Ceritanya sederhana: seorang gadis penyendiri merawat bayi naga yang terluka, lalu kehilangannya. Ia memutuskan menempuh perjalanan panjang untuk menemukannya kembali.",
+        "Yang membuat film ini istimewa adalah skala visualnya. Lanskap bersalju, pasar yang ramai, hingga gua gelap di puncak gunung semuanya dibuat dengan perangkat lunak sumber terbuka.",
+        "Tonton sampai akhir: penutupnya sering dibicarakan karena membalik makna perjalanan sang tokoh."
+      ],
+      "tags": [
+        "open movie",
+        "naga",
+        "fantasi"
+      ]
+    },
+    {
+      "slug": "tears-of-steel",
+      "youtubeId": "R6MlUcmOul8",
+      "title": "Tears of Steel: Amsterdam Melawan Robot",
+      "category": "fiksi-ilmiah",
+      "duration": "12:14",
+      "date": "2026-11-26",
+      "views": 15230,
+      "author": "Blender Foundation",
+      "featured": true,
+      "excerpt": "Sekelompok ilmuwan mencoba menyelamatkan dunia dari robot dengan memutar ulang sebuah kenangan.",
+      "body": [
+        "Tears of Steel menggabungkan rekaman aktor sungguhan dengan efek visual komputer. Latarnya Amsterdam di masa depan yang porak-poranda oleh serangan robot.",
+        "Film ini dibuat untuk menguji alur kerja efek visual: pelacakan kamera, compositing, dan pencahayaan realistis, semuanya di Blender."
+      ],
+      "tags": [
+        "vfx",
+        "robot",
+        "masa depan"
+      ]
+    },
+    {
+      "slug": "big-buck-bunny",
+      "youtubeId": "aqz-KE-bpKQ",
+      "title": "Big Buck Bunny: Kelinci Besar Membalas",
+      "category": "komedi",
+      "duration": "10:34",
+      "date": "2026-11-25",
+      "views": 26110,
+      "author": "Blender Foundation",
+      "featured": true,
+      "excerpt": "Tiga hewan pengganggu salah memilih korban. Kelinci raksasa yang ramah ternyata punya rencana.",
+      "body": [
+        "Big Buck Bunny adalah salah satu film animasi terbuka paling terkenal. Tanpa dialog, semua lelucon disampaikan lewat gerak dan ekspresi.",
+        "Versi ini diputar dalam 60fps dan resolusi 4K, cocok untuk menguji layar baru Anda."
+      ],
+      "tags": [
+        "animasi",
+        "tanpa dialog",
+        "keluarga"
+      ]
+    },
+    {
+      "slug": "spring",
+      "youtubeId": "WhWc3b3KhnY",
+      "title": "Spring: Gembala dan Roh Musim",
+      "category": "petualangan",
+      "duration": "7:44",
+      "date": "2026-11-22",
+      "views": 9870,
+      "author": "Blender Studio",
+      "featured": false,
+      "excerpt": "Seorang gadis gembala dan anjingnya berhadapan dengan roh kuno untuk mengembalikan musim semi.",
+      "body": [
+        "Spring adalah kisah tentang kehidupan dan kematian yang dibalut visual berwarna lembut. Pegunungan, hutan, dan langitnya terasa seperti lukisan.",
+        "Durasi yang singkat membuat film ini pas ditonton sambil menunggu kopi."
+      ],
+      "tags": [
+        "fantasi",
+        "alam",
+        "musik"
+      ]
+    },
+    {
+      "slug": "cosmos-laundromat",
+      "youtubeId": "Y-rmzh0PI3c",
+      "title": "Cosmos Laundromat: Domba di Ujung Pulau",
+      "category": "fiksi-ilmiah",
+      "duration": "12:10",
+      "date": "2026-11-20",
+      "views": 11340,
+      "author": "Blender Foundation",
+      "featured": false,
+      "excerpt": "Franck, seekor domba yang putus asa, bertemu penjual misterius yang menawarkan kehidupan baru.",
+      "body": [
+        "Cosmos Laundromat melompat dari satu dunia ke dunia lain dengan gaya visual yang terus berubah. Film ini adalah bab pertama dari proyek yang lebih besar.",
+        "Perhatikan detail bulu domba dan kain: keduanya menjadi pameran teknologi render Cycles saat itu."
+      ],
+      "tags": [
+        "surealis",
+        "render",
+        "domba"
+      ]
+    },
+    {
+      "slug": "agent-327",
+      "youtubeId": "mN0zPOpADL4",
+      "title": "Agent 327: Operasi Tukang Cukur",
+      "category": "aksi",
+      "duration": "3:51",
+      "date": "2026-11-18",
+      "views": 21480,
+      "author": "Blender Studio",
+      "featured": false,
+      "excerpt": "Agen rahasia Belanda menyamar di sebuah tempat cukur dan menemukan lebih banyak masalah dari dugaannya.",
+      "body": [
+        "Agent 327 diadaptasi dari komik klasik Belanda. Dalam waktu kurang dari empat menit, film ini memadatkan perkelahian, kejar-kejaran, dan humor ala film mata-mata.",
+        "Film ini awalnya dibuat sebagai cuplikan untuk menarik minat produksi film panjang."
+      ],
+      "tags": [
+        "mata-mata",
+        "komik",
+        "cepat"
+      ]
+    },
+    {
+      "slug": "sprite-fright",
+      "youtubeId": "_cMxraX_5RE",
+      "title": "Sprite Fright: Piknik Remaja yang Salah Tempat",
+      "category": "komedi",
+      "duration": "10:29",
+      "date": "2026-11-15",
+      "views": 13760,
+      "author": "Blender Studio",
+      "featured": false,
+      "excerpt": "Sekelompok remaja berpesta di hutan dan bertemu makhluk jamur yang tidak suka diganggu.",
+      "body": [
+        "Sprite Fright memadukan horor ala tahun 80-an dengan komedi. Makhluk-makhluk kecilnya lucu sekaligus menyeramkan.",
+        "Cocok untuk tontonan ringan bersama teman, asal tidak sedang makan jamur."
+      ],
+      "tags": [
+        "horor",
+        "hutan",
+        "remaja"
+      ]
+    },
+    {
+      "slug": "hero",
+      "youtubeId": "pKmSdY56VtY",
+      "title": "HERO: Pertarungan Gambar Tangan dalam 3D",
+      "category": "aksi",
+      "duration": "3:58",
+      "date": "2026-11-12",
+      "views": 8940,
+      "author": "Blender Foundation",
+      "featured": false,
+      "excerpt": "Pameran Grease Pencil: animasi gambar tangan yang hidup di ruang tiga dimensi.",
+      "body": [
+        "HERO dibuat untuk memperlihatkan Grease Pencil, alat menggambar 2D di dalam Blender. Hasilnya terasa seperti buku sketsa yang bergerak.",
+        "Adegan pertarungannya padat dan penuh energi."
+      ],
+      "tags": [
+        "2d",
+        "sketsa",
+        "pertarungan"
+      ]
+    },
+    {
+      "slug": "charge",
+      "youtubeId": "UXqq0ZvbOnk",
+      "title": "CHARGE: Pencuri Energi di Dunia yang Kering",
+      "category": "aksi",
+      "duration": "4:00",
+      "date": "2026-11-10",
+      "views": 10120,
+      "author": "Blender Studio",
+      "featured": false,
+      "excerpt": "Seorang pencuri tua menyusup ke fasilitas energi yang dijaga robot.",
+      "body": [
+        "CHARGE adalah film pendek bernuansa sinematik dengan pencahayaan dramatis dan rasa tegang ala film laga.",
+        "Film ini juga menjadi uji coba alur kerja produksi terbaru di Blender Studio."
+      ],
+      "tags": [
+        "pencurian",
+        "robot",
+        "sinematik"
+      ]
+    },
+    {
+      "slug": "coffee-run",
+      "youtubeId": "PVGeM40dABA",
+      "title": "Coffee Run: Secangkir Kopi untuk Melupakan",
+      "category": "komedi",
+      "duration": "3:04",
+      "date": "2026-11-07",
+      "views": 7410,
+      "author": "Blender Studio",
+      "featured": false,
+      "excerpt": "Dengan bantuan kafein, seorang perempuan muda berlari melewati kenangan tentang hubungannya yang berakhir.",
+      "body": [
+        "Coffee Run adalah film pendek yang manis-pahit. Gerakan kamera yang cepat mengikuti tokohnya berlari melewati potongan kenangan.",
+        "Gaya visualnya kartun, tapi ceritanya cukup menyentuh."
+      ],
+      "tags": [
+        "kopi",
+        "kenangan",
+        "pendek"
+      ]
+    },
+    {
+      "slug": "elephants-dream",
+      "youtubeId": "TLkA0RELQ1g",
+      "title": "Elephants Dream: Mesin Raksasa di Dalam Mimpi",
+      "category": "fiksi-ilmiah",
+      "duration": "10:54",
+      "date": "2026-11-04",
+      "views": 6280,
+      "author": "Blender Foundation",
+      "featured": false,
+      "excerpt": "Dua tokoh menjelajahi dunia mekanis yang aneh, dan masing-masing melihat hal yang berbeda.",
+      "body": [
+        "Elephants Dream adalah open movie pertama dari Blender Foundation. Dunianya gelap, rumit, dan penuh mesin.",
+        "Film ini penting secara sejarah karena membuktikan bahwa film animasi bisa dibuat dengan perangkat lunak terbuka."
+      ],
+      "tags": [
+        "sejarah",
+        "mesin",
+        "mimpi"
+      ]
+    },
+    {
+      "slug": "caminandes-llamigos",
+      "youtubeId": "SkVqJ1SGeL0",
+      "title": "Caminandes 3: Llama dan Penguin Rebutan Buah",
+      "category": "komedi",
+      "duration": "2:30",
+      "date": "2026-11-01",
+      "views": 12950,
+      "author": "Blender Foundation",
+      "featured": false,
+      "excerpt": "Koro si llama harus berbagi musim dingin dengan seekor penguin yang usil.",
+      "body": [
+        "Seri Caminandes mengikuti Koro, llama dari Patagonia yang selalu kelaparan. Di episode ketiga ini ia bertemu lawan yang setara: seekor penguin.",
+        "Dua setengah menit tawa tanpa dialog."
+      ],
+      "tags": [
+        "llama",
+        "penguin",
+        "singkat"
+      ]
+    },
+    {
+      "slug": "caminandes-gran-dillama",
+      "youtubeId": "Z4C82eyhwgU",
+      "title": "Caminandes 2: Llama dan Pagar Listrik",
+      "category": "petualangan",
+      "duration": "2:26",
+      "date": "2026-10-28",
+      "views": 5630,
+      "author": "Blender Foundation",
+      "featured": false,
+      "excerpt": "Rumput di seberang pagar selalu terlihat lebih hijau, bahkan untuk seekor llama.",
+      "body": [
+        "Di episode kedua, Koro mencoba segala cara untuk melewati pagar listrik demi rumput segar.",
+        "Kisah pendek tentang tekad dan konsekuensinya."
+      ],
+      "tags": [
+        "llama",
+        "pagar",
+        "singkat"
+      ]
+    }
+  ]
+}

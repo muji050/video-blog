@@ -1,0 +1,40 @@
+<%- include('partials/top') %>
+<div class="page-head">
+  <div>
+    <h1>Kategori</h1>
+    <p class="muted">Kategori tampil sebagai menu navigasi di situs.</p>
+  </div>
+</div>
+
+<% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+
+<div class="cat-admin">
+  <section class="panel">
+    <h2>Tambah kategori</h2>
+    <form method="post" action="/admin/kategori">
+      <label class="field"><span>Nama</span><input type="text" name="name" required maxlength="40"></label>
+      <label class="field"><span>Deskripsi</span><textarea name="description" rows="2" maxlength="200"></textarea></label>
+      <button class="btn" type="submit">Tambah</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Daftar kategori</h2>
+    <ul class="cat-edit-list">
+      <% categories.forEach(function (c) { %>
+        <li>
+          <form method="post" action="/admin/kategori/<%= c.slug %>" class="cat-edit">
+            <input type="text" name="name" value="<%= c.name %>" aria-label="Nama kategori" required>
+            <input type="text" name="description" value="<%= c.description %>" aria-label="Deskripsi kategori">
+            <span class="muted small nowrap"><%= c.count %> video</span>
+            <button type="submit" class="btn btn-ghost btn-sm">Simpan</button>
+          </form>
+          <form method="post" action="/admin/kategori/<%= c.slug %>/hapus" data-confirm="Hapus kategori &quot;<%= c.name %>&quot;?">
+            <button type="submit" class="link-danger" <%= c.count ? 'disabled title="Masih berisi video"' : '' %>>Hapus</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+</div>
+<%- include('partials/bottom') %>

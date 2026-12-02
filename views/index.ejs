@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero container">
+  <article class="hero-main">
+    <a href="<%= hero.url %>" class="hero-media" tabindex="-1" aria-hidden="true">
+      <img src="<%= hero.thumb %>" alt="" width="480" height="360">
+      <span class="play play--lg"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+    </a>
+    <div class="hero-caption">
+      <a class="badge" href="/kategori/<%= hero.category %>"><%= hero.categoryName %></a>
+      <h1 class="hero-title"><a href="<%= hero.url %>"><%= hero.title %></a></h1>
+      <p class="hero-excerpt"><%= hero.excerpt %></p>
+      <p class="meta"><%= formatDate(hero.date) %> · <%= hero.duration %> · <%= formatViews(hero.views) %> kali ditonton</p>
+    </div>
+  </article>
+  <div class="hero-side">
+    <% heroSide.forEach(function (v) { %>
+      <article class="hero-small">
+        <a href="<%= v.url %>" class="hero-media" tabindex="-1" aria-hidden="true">
+          <img src="<%= v.thumb %>" alt="" width="480" height="360">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        </a>
+        <div class="hero-caption">
+          <a class="badge" href="/kategori/<%= v.category %>"><%= v.categoryName %></a>
+          <h2 class="hero-title hero-title--sm"><a href="<%= v.url %>"><%= v.title %></a></h2>
+          <p class="meta"><%= v.duration %> · <%= formatViews(v.views) %> kali ditonton</p>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<div class="container layout">
+  <div class="content">
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Video Terbaru</h2>
+      </div>
+      <div class="grid grid-2">
+        <% latest.slice(0, 2).forEach(function (v) { %><%- include('partials/card', { v: v, variant: 'large' }) %><% }) %>
+      </div>
+      <div class="grid grid-3">
+        <% latest.slice(2).forEach(function (v) { %><%- include('partials/card', { v: v }) %><% }) %>
+      </div>
+    </section>
+
+    <% sections.forEach(function (s, i) { %>
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title"><%= s.name %></h2>
+          <a class="section-more" href="/kategori/<%= s.slug %>">Lihat semua &rarr;</a>
+        </div>
+        <% if (i % 2 === 0) { %>
+          <div class="cat-feature">
+            <%- include('partials/card', { v: s.videos[0], variant: 'wide' }) %>
+            <div class="cat-feature-list">
+              <% s.videos.slice(1).forEach(function (v) { %><%- include('partials/card', { v: v, variant: 'row' }) %><% }) %>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="grid grid-4">
+            <% s.videos.forEach(function (v) { %><%- include('partials/card', { v: v }) %><% }) %>
+          </div>
+        <% } %>
+      </section>
+    <% }) %>
+  </div>
+  <%- include('partials/sidebar') %>
+</div>
+
+<%- include('partials/footer') %>

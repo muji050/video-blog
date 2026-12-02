@@ -1,0 +1,35 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="logo-text"><%= site.name %></span>
+      </a>
+      <p class="muted"><%= site.description %></p>
+    </div>
+    <div>
+      <h3 class="footer-title">Kategori</h3>
+      <ul class="footer-list">
+        <% categories.forEach(function (c) { %>
+          <li><a href="/kategori/<%= c.slug %>"><%= c.name %> <span class="muted">(<%= c.count %>)</span></a></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <h3 class="footer-title">Paling Banyak Ditonton</h3>
+      <ul class="footer-list">
+        <% popular.slice(0, 4).forEach(function (v) { %>
+          <li><a href="<%= v.url %>"><%= v.title %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <%= year %> <%= site.name %>. Video demo: film terbuka Blender Foundation / Blender Studio (CC BY).</span>
+    <a href="#konten" class="to-top">Kembali ke atas &uarr;</a>
+  </div>
+</footer>
+<script src="/js/main.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<aside class="sidebar">
+  <section class="widget">
+    <h2 class="widget-title">Video Populer</h2>
+    <ol class="popular-list">
+      <% popular.forEach(function (v, i) { %>
+        <li>
+          <a href="<%= v.url %>" class="popular-item">
+            <span class="popular-rank"><%= i + 1 %></span>
+            <span class="popular-thumb"><img src="<%= v.thumb %>" alt="" loading="lazy" width="120" height="90"><span class="duration"><%= v.duration %></span></span>
+            <span class="popular-text">
+              <span class="popular-title"><%= v.title %></span>
+              <span class="meta"><%= formatViews(v.views) %> kali ditonton</span>
+            </span>
+          </a>
+        </li>
+      <% }) %>
+    </ol>
+  </section>
+  <section class="widget">
+    <h2 class="widget-title">Kategori</h2>
+    <ul class="cat-list">
+      <% categories.forEach(function (c) { %>
+        <li><a href="/kategori/<%= c.slug %>"><span><%= c.name %></span><span class="count"><%= c.count %></span></a></li>
+      <% }) %>
+    </ul>
+  </section>
+  <section class="widget">
+    <h2 class="widget-title">Kabar Mingguan</h2>
+    <p class="muted">Satu email tiap Jumat berisi lima video pilihan redaksi.</p>
+    <form class="newsletter" data-newsletter>
+      <input type="email" name="email" placeholder="email@contoh.com" required aria-label="Alamat email">
+      <button type="submit" class="btn">Langganan</button>
+      <p class="form-note" data-newsletter-note hidden>Terima kasih! (Demo: belum terhubung ke layanan email.)</p>
+    </form>
+  </section>
+</aside>

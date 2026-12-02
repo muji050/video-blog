@@ -1,0 +1,63 @@
+<%- include('partials/top') %>
+<div class="page-head">
+  <div>
+    <h1>Video</h1>
+    <p class="muted"><%= list.length %> video</p>
+  </div>
+  <a class="btn" href="/admin/videos/baru">+ Upload video</a>
+</div>
+
+<form class="filters" method="get" action="/admin/videos">
+  <input type="search" name="q" value="<%= filters.q %>" placeholder="Cari judul..." aria-label="Cari judul">
+  <select name="kategori" aria-label="Kategori">
+    <option value="">Semua kategori</option>
+    <% categories.forEach(function (c) { %><option value="<%= c.slug %>" <%= filters.cat === c.slug ? 'selected' : '' %>><%= c.name %></option><% }) %>
+  </select>
+  <select name="status" aria-label="Status">
+    <option value="">Semua status</option>
+    <option value="published" <%= filters.status === 'published' ? 'selected' : '' %>>Terbit</option>
+    <option value="draft" <%= filters.status === 'draft' ? 'selected' : '' %>>Draf</option>
+  </select>
+  <button class="btn btn-ghost" type="submit">Terapkan</button>
+</form>
+
+<% if (!list.length) { %>
+  <p class="empty">Tidak ada video yang cocok.</p>
+<% } else { %>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Video</th><th>Kategori</th><th>Status</th><th class="num">Tayangan</th><th class="num">Diputar</th><th class="num">Komentar</th><th>Tanggal</th><th><span class="sr-only">Aksi</span></th></tr>
+    </thead>
+    <tbody>
+      <% list.forEach(function (v) { %>
+        <tr>
+          <td>
+            <div class="vid-cell">
+              <img src="<%= v.thumb %>" alt="" width="96" height="54" loading="lazy">
+              <div>
+                <a href="/admin/videos/<%= v.slug %>/edit" class="vid-title"><%= v.title %></a>
+                <span class="muted small"><%= v.source === 'upload' ? 'File upload' : 'YouTube' %> · <%= v.duration %><%= v.featured ? ' · Unggulan' : '' %></span>
+              </div>
+            </div>
+          </td>
+          <td><%= v.categoryName %></td>
+          <td><span class="pill pill--<%= v.status %>"><%= v.status === 'draft' ? 'Draf' : 'Terbit' %></span></td>
+          <td class="num"><%= formatViews(v.views) %></td>
+          <td class="num"><%= formatViews(v.plays) %></td>
+          <td class="num"><% if (v.comments) { %><a href="/admin/komentar?video=<%= v.slug %>"><%= v.comments %></a><% } else { %>0<% } %></td>
+          <td class="nowrap"><%= v.date %></td>
+          <td class="actions">
+            <a href="/admin/videos/<%= v.slug %>/edit">Edit</a>
+            <% if (v.status === 'published') { %><a href="<%= v.url %>" target="_blank" rel="noopener">Lihat</a><% } %>
+            <form method="post" action="/admin/videos/<%= v.slug %>/hapus" data-confirm="Hapus video &quot;<%= v.title %>&quot;? File upload dan statistiknya ikut terhapus.">
+              <button type="submit" class="link-danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/bottom') %>

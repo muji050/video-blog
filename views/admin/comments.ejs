@@ -1,0 +1,53 @@
+<%- include('partials/top') %>
+<div class="page-head">
+  <div>
+    <h1>Komentar</h1>
+    <p class="muted"><%= list.length %> dari <%= total %> komentar. Komentar langsung tampil; sembunyikan atau hapus yang tidak pantas.</p>
+  </div>
+</div>
+
+<form class="filters" method="get" action="/admin/komentar">
+  <select name="video" aria-label="Video">
+    <option value="">Semua video</option>
+    <% videos.forEach(function (v) { %><option value="<%= v.slug %>" <%= filters.video === v.slug ? 'selected' : '' %>><%= v.title %></option><% }) %>
+  </select>
+  <select name="status" aria-label="Status">
+    <option value="">Semua status</option>
+    <option value="visible" <%= filters.status === 'visible' ? 'selected' : '' %>>Tampil</option>
+    <option value="hidden" <%= filters.status === 'hidden' ? 'selected' : '' %>>Disembunyikan</option>
+  </select>
+  <button class="btn btn-ghost" type="submit">Terapkan</button>
+</form>
+
+<% if (!list.length) { %>
+  <p class="empty">Belum ada komentar.</p>
+<% } else { %>
+<ul class="comment-admin">
+  <% list.forEach(function (c) { %>
+    <li class="panel comment-card<%= c.status === 'hidden' ? ' is-hidden' : '' %>">
+      <div class="comment-card-head">
+        <div>
+          <strong><%= c.name %></strong>
+          <a class="muted small" href="mailto:<%= c.email %>"><%= c.email %></a>
+          <% if (c.status === 'hidden') { %><span class="pill pill--draft">Disembunyikan</span><% } %>
+        </div>
+        <span class="muted small nowrap"><%= c.when %></span>
+      </div>
+      <p class="comment-card-body"><%= c.body %></p>
+      <div class="comment-card-foot">
+        <span class="muted small">Di video: <a href="/video/<%= c.videoSlug %>#komentar-<%= c.id %>" target="_blank" rel="noopener"><%= c.videoTitle %></a></span>
+        <div class="actions">
+          <form method="post" action="/admin/komentar/<%= c.id %>/status">
+            <input type="hidden" name="status" value="<%= c.status === 'hidden' ? 'visible' : 'hidden' %>">
+            <button type="submit" class="ghost-link"><%= c.status === 'hidden' ? 'Tampilkan' : 'Sembunyikan' %></button>
+          </form>
+          <form method="post" action="/admin/komentar/<%= c.id %>/hapus" data-confirm="Hapus komentar dari <%= c.name %>? Tidak bisa dibatalkan.">
+            <button type="submit" class="link-danger">Hapus</button>
+          </form>
+        </div>
+      </div>
+    </li>
+  <% }) %>
+</ul>
+<% } %>
+<%- include('partials/bottom') %>

@@ -1,0 +1,127 @@
+<%- include('partials/top') %>
+<div class="page-head">
+  <div>
+    <a href="/admin/videos" class="ghost-link">&larr; Semua video</a>
+    <h1><%= isNew ? 'Upload Video' : 'Edit Video' %></h1>
+  </div>
+  <% if (!isNew && video.status === 'published') { %><a class="btn btn-ghost" href="/video/<%= video.slug %>" target="_blank" rel="noopener">Lihat di situs &nearr;</a><% } %>
+</div>
+
+<% if (errors.length) { %>
+  <div class="alert" role="alert">
+    <strong>Periksa lagi:</strong>
+    <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul>
+  </div>
+<% } %>
+
+<form class="video-form" method="post" enctype="multipart/form-data" data-video-form
+      action="<%= isNew ? '/admin/videos/baru' : '/admin/videos/' + video.slug + '/edit' %>">
+  <div class="form-main">
+    <section class="panel">
+      <h2>Sumber video</h2>
+      <div class="segmented" role="radiogroup" aria-label="Sumber video">
+        <label><input type="radio" name="source" value="upload" <%= video.source !== 'youtube' ? 'checked' : '' %>><span>Upload file</span></label>
+        <label><input type="radio" name="source" value="youtube" <%= video.source === 'youtube' ? 'checked' : '' %>><span>Link YouTube</span></label>
+      </div>
+
+      <div data-source-panel="upload">
+        <label class="dropzone" data-dropzone>
+          <input type="file" name="videoFile" accept="video/mp4,video/webm" data-video-input>
+          <span class="dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span>
+          <span class="dz-text"><strong>Pilih file video</strong> atau seret ke sini</span>
+          <span class="muted small">MP4 atau WebM, maksimal <%= maxVideoMb %> MB</span>
+          <span class="dz-file" data-video-name></span>
+        </label>
+        <% if (video.videoFile) { %>
+          <p class="muted small">File saat ini: <a href="<%= video.videoFile %>" target="_blank" rel="noopener"><%= video.videoFile.split('/').pop() %></a>. Pilih file baru untuk mengganti.</p>
+        <% } %>
+        <video class="preview-video" data-video-preview controls preload="metadata" <%= video.videoFile ? '' : 'hidden' %> <% if (video.videoFile) { %>src="<%= video.videoFile %>"<% } %>></video>
+      </div>
+
+      <div data-source-panel="youtube">
+        <label class="field">
+          <span>Link atau ID YouTube</span>
+          <input type="text" name="youtubeUrl" value="<%= video.youtubeUrl || '' %>" placeholder="https://www.youtube.com/watch?v=..." data-youtube-input>
+        </label>
+        <img class="preview-yt" data-youtube-preview alt="Pratinjau thumbnail YouTube" hidden>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Detail</h2>
+      <label class="field">
+        <span>Judul <em>*</em></span>
+        <input type="text" name="title" value="<%= video.title %>" required maxlength="140" data-title-input>
+      </label>
+      <label class="field">
+        <span>Slug URL <small class="muted">(kosongkan untuk dibuat otomatis)</small></span>
+        <div class="input-prefix"><span>/video/</span><input type="text" name="slug" value="<%= video.slug %>" pattern="[a-z0-9\-]*" title="Huruf kecil, angka, dan tanda hubung" placeholder="dibuat-dari-judul"></div>
+      </label>
+      <label class="field">
+        <span>Ringkasan</span>
+        <textarea name="excerpt" rows="2" maxlength="300"><%= video.excerpt %></textarea>
+      </label>
+      <label class="field">
+        <span>Isi artikel <small class="muted">(pisahkan paragraf dengan baris kosong)</small></span>
+        <textarea name="body" rows="8"><%= (video.body || []).join('\n\n') %></textarea>
+      </label>
+      <label class="field">
+        <span>Tag <small class="muted">(pisahkan dengan koma)</small></span>
+        <input type="text" name="tags" value="<%= (video.tags || []).join(', ') %>" placeholder="travel, kuliner">
+      </label>
+    </section>
+  </div>
+
+  <div class="form-side">
+    <section class="panel">
+      <h2>Publikasi</h2>
+      <label class="field">
+        <span>Status</span>
+        <select name="status">
+          <option value="published" <%= video.status !== 'draft' ? 'selected' : '' %>>Terbit</option>
+          <option value="draft" <%= video.status === 'draft' ? 'selected' : '' %>>Draf (tidak tampil di situs)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="featured" <%= video.featured ? 'checked' : '' %>> Tampilkan di hero beranda</label>
+      <label class="field">
+        <span>Kategori <em>*</em></span>
+        <select name="category" required>
+          <option value="">Pilih kategori</option>
+          <% categories.forEach(function (c) { %><option value="<%= c.slug %>" <%= video.category === c.slug ? 'selected' : '' %>><%= c.name %></option><% }) %>
+        </select>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Tanggal</span>
+          <input type="date" name="date" value="<%= video.date %>">
+        </label>
+        <label class="field">
+          <span>Durasi</span>
+          <input type="text" name="duration" value="<%= video.duration %>" placeholder="m:ss" data-duration-input>
+        </label>
+      </div>
+      <label class="field">
+        <span>Kreator</span>
+        <input type="text" name="author" value="<%= video.author %>" placeholder="<%= site.name %>">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Thumbnail</h2>
+      <img class="thumb-preview" data-thumb-preview alt=""
+           src="<%= video.thumbnail || (video.youtubeId ? 'https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg' : '/img/placeholder.svg') %>">
+      <label class="field">
+        <span>Upload gambar <small class="muted">(JPG/PNG/WebP, rasio 16:9)</small></span>
+        <input type="file" name="thumbFile" accept="image/jpeg,image/png,image/webp" data-thumb-input>
+      </label>
+      <% if (video.thumbnail) { %><label class="check"><input type="checkbox" name="removeThumb"> Hapus thumbnail kustom</label><% } %>
+      <p class="muted small">Tanpa thumbnail, video YouTube memakai thumbnail YouTube.</p>
+    </section>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-block" data-submit><%= isNew ? 'Simpan video' : 'Simpan perubahan' %></button>
+      <div class="progress" data-progress hidden><div class="progress-bar" data-progress-bar></div><span data-progress-text>0%</span></div>
+    </div>
+  </div>
+</form>
+<%- include('partials/bottom') %>

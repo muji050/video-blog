@@ -1,0 +1,12 @@
+<article class="card<%= typeof variant !== 'undefined' ? ' card--' + variant : '' %>">
+  <a class="card-thumb" href="<%= v.url %>" tabindex="-1" aria-hidden="true">
+    <img src="<%= v.thumb %>" alt="" loading="lazy" width="480" height="360">
+    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+    <span class="duration"><%= v.duration %></span>
+  </a>
+  <div class="card-body">
+    <a class="badge" href="/kategori/<%= v.category %>"><%= v.categoryName %></a>
+    <h3 class="card-title"><a href="<%= v.url %>"><%= v.title %></a></h3>
+    <p class="meta"><time datetime="<%= v.date %>"><%= formatDate(v.date) %></time> · <%= formatViews(v.views) %> kali ditonton</p>
+  </div>
+</article>

@@ -1,0 +1,19 @@
+{
+  "name": "video-blog",
+  "version": "1.0.0",
+  "description": "Website video blog (vlog/video magazine) berbahasa Indonesia dengan Express + EJS",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

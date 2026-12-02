@@ -1,0 +1,158 @@
+<%- include('partials/top') %>
+<%
+  var dayName = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  var fmtDay = function (d) { return dayName.format(new Date(d + 'T00:00:00Z')); };
+  var delta = function (pct) {
+    if (pct === null) return '<span class="delta delta--flat">belum ada pembanding</span>';
+    var cls = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+    var arrow = pct > 0 ? '&#9650;' : pct < 0 ? '&#9660;' : '&#9644;';
+    return '<span class="delta delta--' + cls + '">' + arrow + ' ' + Math.abs(pct) + '% vs ' + range + ' hari sebelumnya</span>';
+  };
+
+  // Skala sumbu Y yang "rapi"
+  var rawMax = Math.max(chart.max, 4);
+  var mag = Math.pow(10, Math.floor(Math.log10(rawMax / 4)));
+  var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).find(function (s) { return s * 4 >= rawMax; });
+  step = Math.max(1, Math.ceil(step));
+  var yMax = step * 4;
+  var W = 720, H = 240, padL = 40, padR = 8, padT = 12, padB = 28;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var n = chart.days.length;
+  var slot = plotW / n;
+  var barW = Math.max(4, Math.min(28, slot - 2));
+  var labelEvery = n > 14 ? 5 : n > 7 ? 2 : 1;
+%>
+
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Statistik tayangan <%= range %> hari terakhir (zona waktu WIB).</p>
+  </div>
+  <div class="range-tabs" role="group" aria-label="Rentang waktu">
+    <% [7, 14, 30].forEach(function (r) { %>
+      <a href="/admin?hari=<%= r %>" class="<%= range === r ? 'active' : '' %>" <%= range === r ? 'aria-current="true"' : '' %>><%= r %> hari</a>
+    <% }) %>
+  </div>
+</div>
+
+<section class="kpis">
+  <div class="kpi">
+    <span class="kpi-label">Tayangan <%= range %> hari</span>
+    <span class="kpi-value"><%= formatViews(kpi.periodViews) %></span>
+    <%- delta(kpi.viewsChange) %>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Video diputar <%= range %> hari</span>
+    <span class="kpi-value"><%= formatViews(kpi.periodPlays) %></span>
+    <%- delta(kpi.playsChange) %>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Rasio putar</span>
+    <span class="kpi-value"><%= kpi.playRate === null ? '–' : kpi.playRate + '%' %></span>
+    <span class="delta delta--flat">pengunjung halaman yang menekan putar</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Total tayangan</span>
+    <span class="kpi-value"><%= formatViews(kpi.totalViews) %></span>
+    <span class="delta delta--flat"><%= kpi.published %> terbit · <%= kpi.drafts %> draf</span>
+  </div>
+</section>
+
+<section class="panel chart-panel">
+  <div class="panel-head">
+    <h2>Tayangan harian</h2>
+    <button type="button" class="btn btn-ghost btn-sm" data-toggle-table aria-expanded="false">Lihat tabel</button>
+  </div>
+  <% if (chart.max === 0) { %>
+    <p class="chart-empty muted">Belum ada tayangan tercatat di rentang ini. Statistik mulai terkumpul saat pengunjung membuka halaman video.</p>
+  <% } %>
+  <div class="chart" data-chart>
+    <svg viewBox="0 0 <%= W %> <%= H %>" role="img" aria-label="Grafik batang tayangan harian, <%= range %> hari terakhir">
+      <% for (var t = 0; t <= 4; t++) { var y = padT + plotH - (t * step / yMax) * plotH; %>
+        <line class="grid" x1="<%= padL %>" x2="<%= W - padR %>" y1="<%= y %>" y2="<%= y %>"></line>
+        <text class="axis" x="<%= padL - 8 %>" y="<%= y + 4 %>" text-anchor="end"><%= formatViews(t * step) %></text>
+      <% } %>
+      <% chart.days.forEach(function (d, i) {
+           var h = (d.views / yMax) * plotH;
+           var x = padL + i * slot + (slot - barW) / 2;
+           var y0 = padT + plotH;
+           var r = Math.min(4, h, barW / 2);
+      %>
+        <g class="bar-g" data-tip="<%= fmtDay(d.date) %>|<%= formatViews(d.views) %> tayangan|<%= formatViews(d.plays) %> diputar">
+          <rect class="hit" x="<%= padL + i * slot %>" y="<%= padT %>" width="<%= slot %>" height="<%= plotH %>"></rect>
+          <% if (h > 0) { %>
+            <path class="bar" d="M<%= x %>,<%= y0 %> V<%= y0 - h + r %> Q<%= x %>,<%= y0 - h %> <%= x + r %>,<%= y0 - h %> H<%= x + barW - r %> Q<%= x + barW %>,<%= y0 - h %> <%= x + barW %>,<%= y0 - h + r %> V<%= y0 %> Z"></path>
+          <% } %>
+          <% if (i % labelEvery === (n - 1) % labelEvery) { %>
+            <text class="axis" x="<%= padL + i * slot + slot / 2 %>" y="<%= H - 8 %>" text-anchor="middle"><%= fmtDay(d.date) %></text>
+          <% } %>
+        </g>
+      <% }) %>
+      <line class="baseline" x1="<%= padL %>" x2="<%= W - padR %>" y1="<%= padT + plotH %>" y2="<%= padT + plotH %>"></line>
+    </svg>
+    <div class="tooltip" data-tooltip hidden></div>
+  </div>
+  <div class="table-wrap" data-chart-table hidden>
+    <table class="table table-compact">
+      <thead><tr><th>Tanggal</th><th class="num">Tayangan</th><th class="num">Diputar</th></tr></thead>
+      <tbody>
+        <% chart.days.slice().reverse().forEach(function (d) { %>
+          <tr><td><%= fmtDay(d.date) %></td><td class="num"><%= formatViews(d.views) %></td><td class="num"><%= formatViews(d.plays) %></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Video teratas (<%= range %> hari)</h2><a class="ghost-link" href="/admin/videos">Semua &rarr;</a></div>
+    <table class="table table-compact rank-table">
+      <thead><tr><th>Video</th><th class="num">Tayangan</th><th class="num">Diputar</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        <% top.forEach(function (v) { %>
+          <tr>
+            <td>
+              <a href="/admin/videos/<%= v.slug %>/edit" class="vid-title"><%= v.title %></a>
+              <span class="meter" aria-hidden="true"><span style="width: <%= Math.round((v.periodViews / topMax) * 100) %>%"></span></span>
+            </td>
+            <td class="num"><%= formatViews(v.periodViews) %></td>
+            <td class="num"><%= formatViews(v.periodPlays) %></td>
+            <td class="num muted"><%= formatViews(v.views) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="dash-col">
+    <section class="panel">
+      <h2>Tayangan per kategori</h2>
+      <ul class="hbars">
+        <% byCategory.forEach(function (c) { %>
+          <li title="<%= c.name %>: <%= formatViews(c.views) %> total, <%= formatViews(c.periodViews) %> dalam <%= range %> hari">
+            <div class="hbar-label"><span><%= c.name %> <small class="muted">· <%= c.count %> video</small></span><span class="num"><%= formatViews(c.views) %></span></div>
+            <span class="meter"><span style="width: <%= Math.round((c.views / catMax) * 100) %>%"></span></span>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Terbaru</h2><a class="ghost-link" href="/admin/videos/baru">+ Upload</a></div>
+      <ul class="recent">
+        <% recent.forEach(function (v) { %>
+          <li>
+            <img src="<%= v.thumb %>" alt="" width="80" height="45" loading="lazy">
+            <div>
+              <a href="/admin/videos/<%= v.slug %>/edit" class="vid-title"><%= v.title %></a>
+              <span class="muted small"><%= v.date %> · <span class="pill pill--<%= v.status %>"><%= v.status === 'draft' ? 'Draf' : 'Terbit' %></span></span>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+</div>
+<p class="muted small footnote">"Total" = angka awal dari data + tayangan yang tercatat sejak statistik aktif. Tayangan dihitung sekali per pengunjung per video tiap 30 menit.</p>
+<%- include('partials/bottom') %>

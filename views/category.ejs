@@ -1,0 +1,25 @@
+<%- include('partials/head', { description: category.description }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <span>Kategori</span></nav>
+    <h1 class="page-title"><%= category.name %></h1>
+    <p class="page-desc"><%= category.description %> <span class="muted">(<%= videos.length %> video)</span></p>
+  </div>
+</section>
+
+<div class="container layout">
+  <div class="content">
+    <% if (videos.length) { %>
+      <div class="grid grid-3">
+        <% videos.forEach(function (v) { %><%- include('partials/card', { v: v }) %><% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty">Belum ada video di kategori ini.</p>
+    <% } %>
+  </div>
+  <%- include('partials/sidebar') %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <span>Pencarian</span></nav>
+    <h1 class="page-title"><%= query ? 'Hasil untuk "' + query + '"' : 'Cari video' %></h1>
+    <p class="page-desc"><%= query ? results.length + ' video ditemukan.' : 'Ketik judul, kategori, atau tag di kolom pencarian.' %></p>
+  </div>
+</section>
+
+<div class="container layout">
+  <div class="content">
+    <% if (results.length) { %>
+      <div class="grid grid-3">
+        <% results.forEach(function (v) { %><%- include('partials/card', { v: v }) %><% }) %>
+      </div>
+    <% } else if (query) { %>
+      <p class="empty">Tidak ada video yang cocok. Coba kata kunci lain.</p>
+    <% } %>
+  </div>
+  <%- include('partials/sidebar') %>
+</div>
+
+<%- include('partials/footer') %>
